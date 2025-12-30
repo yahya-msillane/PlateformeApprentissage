@@ -1,0 +1,83 @@
+﻿@model PlateformeApprentissage.Models.User
+
+@{
+    ViewData["Title"] = "Inscription";
+}
+
+<div class="row justify-content-center" style="margin-top: 3rem;">
+    <div class="col-md-6">
+        <div class="container-custom">
+            <div class="text-center mb-4">
+                <i class="fas fa-user-plus fa-3x mb-3" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <h2 class="fw-bold">Créer un compte</h2>
+                <p class="text-muted">Rejoignez notre plateforme d'apprentissage</p>
+            </div>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Nom" class="form-label fw-bold">
+                        <i class="fas fa-user"></i> Nom complet
+                    </label>
+                    <input asp-for="Nom" class="form-control form-control-lg" placeholder="Entrez votre nom complet" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                    <span asp-validation-for="Nom" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-bold">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input asp-for="Email" class="form-control form-control-lg" placeholder="votreemail@exemple.com" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MotDePasse" class="form-label fw-bold">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <input asp-for="MotDePasse" type="password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                    <span asp-validation-for="MotDePasse" class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirmPassword" class="form-label fw-bold">
+                        <i class="fas fa-lock"></i> Confirmer le mot de passe
+                    </label>
+                    <input name="confirmPassword" type="password" class="form-control form-control-lg" placeholder="••••••••" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                    <i class="fas fa-user-plus"></i> S'inscrire
+                </button>
+
+                <div class="text-center">
+                    <p class="text-muted">
+                        Vous avez déjà un compte?
+                        <a href="/Account/Login" style="color: #6366f1; font-weight: 600; text-decoration: none;">
+                            Se connecter
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+    }
+
+    .form-label {
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

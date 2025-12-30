@@ -1,0 +1,230 @@
+﻿
+@model PlateformeApprentissage.Models.Quiz
+
+@{
+    ViewData["Title"] = "Passer le quiz";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-question-circle me-2" style="color: #8b5cf6;"></i>
+            Passer le quiz
+        </h1>
+        @if (Model.Course != null)
+        {
+            <p class="text-muted">
+                Quiz pour le cours: <strong>@Model.Course.Titre</strong>
+            </p>
+        }
+    </div>
+
+    @if (ViewBag.HasAttempted)
+    {
+        <div class="alert alert-info mb-4">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-info-circle fa-2x me-3" style="color: #0ea5e9;"></i>
+                <div>
+                    <h5 class="fw-bold mb-1" style="color: #075985;">Vous avez déjà passé ce quiz</h5>
+                    <p class="mb-0 text-muted">
+                        Votre score précédent: <strong>@ViewBag.PreviousScore%</strong>.
+                        Vous pouvez le repasser pour améliorer votre score.
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card mb-4" style="border-radius: 15px; border: 2px solid #8b5cf6;">
+        <div class="card-header" style="background: linear-gradient(135deg, #8b5cf6, #d946ef); color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-question"></i> Question
+            </h5>
+        </div>
+        <div class="card-body">
+            <h4 class="fw-bold mb-4">@Model.Question</h4>
+
+            <!-- CORRECTION : Ajout de l'antiforgery token et validation -->
+            <form method="post" action="/StudentQuizzes/SubmitQuiz" id="quizForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="quizId" value="@Model.Id" />
+
+                <div class="quiz-options mb-4">
+                    <div class="option-item mb-3">
+                        <input type="radio" class="btn-check" name="selectedAnswer" id="optionA" value="A" autocomplete="off" required>
+                        <label class="btn btn-outline-primary w-100 text-start p-3" for="optionA" style="border-radius: 10px; border: 2px solid #6366f1;">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3" style="width: 40px; height: 40px; background: #6366f1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    A
+                                </div>
+                                <div>
+                                    <strong>Option A:</strong> @Model.OptionA
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="option-item mb-3">
+                        <input type="radio" class="btn-check" name="selectedAnswer" id="optionB" value="B" autocomplete="off" required>
+                        <label class="btn btn-outline-primary w-100 text-start p-3" for="optionB" style="border-radius: 10px; border: 2px solid #8b5cf6;">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3" style="width: 40px; height: 40px; background: #8b5cf6; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    B
+                                </div>
+                                <div>
+                                    <strong>Option B:</strong> @Model.OptionB
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="option-item mb-3">
+                        <input type="radio" class="btn-check" name="selectedAnswer" id="optionC" value="C" autocomplete="off" required>
+                        <label class="btn btn-outline-primary w-100 text-start p-3" for="optionC" style="border-radius: 10px; border: 2px solid #d946ef;">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3" style="width: 40px; height: 40px; background: #d946ef; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    C
+                                </div>
+                                <div>
+                                    <strong>Option C:</strong> @Model.OptionC
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="option-item mb-4">
+                        <input type="radio" class="btn-check" name="selectedAnswer" id="optionD" value="D" autocomplete="off" required>
+                        <label class="btn btn-outline-primary w-100 text-start p-3" for="optionD" style="border-radius: 10px; border: 2px solid #10b981;">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3" style="width: 40px; height: 40px; background: #10b981; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                    D
+                                </div>
+                                <div>
+                                    <strong>Option D:</strong> @Model.OptionD
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <button type="submit" class="btn btn-primary btn-lg flex-fill" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Soumettre ma réponse
+                    </button>
+                    <a href="@(Model.CourseId != null ? $"/StudentCourses/Details/{Model.CourseId}" : "/StudentCourses")"
+                       class="btn btn-outline-secondary btn-lg"
+                       style="border: 2px solid #64748b; color: #64748b; font-weight: 600;">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+        <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-info-circle me-2"></i> Informations du quiz
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Titre du quiz:</p>
+                    <p class="text-muted mb-0">@Model.Titre</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Date de création:</p>
+                    <p class="text-muted mb-0">@Model.DateCreation.ToString("dd/MM/yyyy")</p>
+                </div>
+                @if (Model.Course != null)
+                {
+                    <div class="col-12">
+                        <p class="fw-bold mb-1">Cours associé:</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-book"></i> @Model.Course.Titre
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-check:checked + .btn-outline-primary {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border-color: transparent;
+    }
+
+    .option-item:hover .btn-outline-primary {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-outline-primary {
+        transition: all 0.3s ease;
+    }
+
+    #submitBtn {
+        transition: all 0.3s ease;
+    }
+
+        #submitBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const quizForm = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const radioButtons = document.querySelectorAll('input[name="selectedAnswer"]');
+
+        // Désactiver le bouton au départ
+        submitBtn.disabled = true;
+
+        // Activer le bouton quand une option est sélectionnée
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', function() {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Soumettre ma réponse';
+            });
+        });
+
+        // Validation avant soumission
+        quizForm.addEventListener('submit', function(e) {
+            const selectedAnswer = document.querySelector('input[name="selectedAnswer"]:checked');
+
+            if (!selectedAnswer) {
+                e.preventDefault();
+                alert('Veuillez sélectionner une réponse avant de soumettre.');
+                return false;
+            }
+
+            // Afficher un indicateur de chargement
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+            return true;
+        });
+
+        // Animation pour les options
+        document.querySelectorAll('.option-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Retirer la sélection de toutes les options
+                document.querySelectorAll('.option-item .btn-outline-primary').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+
+                // Ajouter la classe selected à l'option cliquée
+                const btn = this.querySelector('.btn-outline-primary');
+                if (btn) {
+                    btn.classList.add('selected');
+                }
+            });
+        });
+    });
+</script>

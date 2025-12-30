@@ -1,0 +1,87 @@
+﻿@model IEnumerable<PlateformeApprentissage.Models.Certificate>
+
+@{
+    ViewData["Title"] = "Mes Certificats";
+}
+
+<div class="container-custom">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-certificate me-2" style="color: #10b981;"></i>
+                Mes Certificats
+            </h1>
+            <p class="text-muted">Tous vos certificats de réussite</p>
+        </div>
+        <a href="/Certificates/Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> Nouveau certificat
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var certificate in Model)
+            {
+                <div class="col-md-6">
+                    <div class="certificate-card" style="background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; border: 2px solid #e2e8f0;">
+                        <div style="background: linear-gradient(135deg, #10b981, #059669); padding: 2rem; color: white; position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; opacity: 0.2;">
+                                <i class="fas fa-award fa-5x"></i>
+                            </div>
+                            <h4 class="fw-bold mb-2">@certificate.Titre</h4>
+                            <p class="mb-0 opacity-75">
+                                <i class="fas fa-hashtag"></i> @certificate.NumeroCertificat
+                            </p>
+                        </div>
+                        <div class="p-3">
+                            <p class="text-muted mb-3">@certificate.Description</p>
+                            <div class="d-flex align-items-center mb-3" style="background: #f0fdf4; padding: 1rem; border-radius: 10px; border-left: 4px solid #10b981;">
+                                <i class="fas fa-calendar-check fa-2x me-3" style="color: #10b981;"></i>
+                                <div>
+                                    <p class="mb-0 small text-muted">Date d'émission</p>
+                                    <p class="mb-0 fw-bold">@certificate.DateEmission.ToString("dd MMMM yyyy")</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="/Certificates/Delete/@certificate.Id" class="btn btn-sm btn-outline-danger w-100">
+                                    <i class="fas fa-trash"></i> Supprimer
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-certificate fa-4x mb-4" style="color: #cbd5e1;"></i>
+            <h3 class="text-muted mb-3">Aucun certificat disponible</h3>
+            <p class="text-muted mb-4">Créez votre premier certificat de réussite</p>
+            <a href="/Certificates/Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> Créer mon premier certificat
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .certificate-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        border-color: #10b981;
+    }
+
+    .btn-outline-danger {
+        border: 2px solid #ef4444;
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+        .btn-outline-danger:hover {
+            background: #ef4444;
+            color: white;
+        }
+</style>

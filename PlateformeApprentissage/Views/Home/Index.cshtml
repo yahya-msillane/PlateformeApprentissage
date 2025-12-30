@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="container-custom text-center" style="margin-top: 4rem;">
+    <div class="hero-section">
+        <div class="mb-5">
+            <i class="fas fa-graduation-cap" style="font-size: 5rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+        </div>
+        <h1 class="display-3 fw-bold mb-4" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Bienvenue sur LearnHub
+        </h1>
+        <p class="lead text-muted mb-5" style="font-size: 1.3rem;">
+            Votre plateforme d'apprentissage en ligne pour créer des cours, quiz et certificats
+        </p>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card p-4" style="background: linear-gradient(135deg, #6366f120, #6366f140); border-radius: 15px; height: 100%;">
+                    <i class="fas fa-book fa-3x mb-3" style="color: #6366f1;"></i>
+                    <h4 class="fw-bold">Créez des Cours</h4>
+                    <p class="text-muted">Concevez et partagez vos propres cours interactifs</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card p-4" style="background: linear-gradient(135deg, #8b5cf620, #8b5cf640); border-radius: 15px; height: 100%;">
+                    <i class="fas fa-question-circle fa-3x mb-3" style="color: #8b5cf6;"></i>
+                    <h4 class="fw-bold">Quiz Interactifs</h4>
+                    <p class="text-muted">Évaluez les connaissances avec des quiz personnalisés</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="feature-card p-4" style="background: linear-gradient(135deg, #10b98120, #10b98140); border-radius: 15px; height: 100%;">
+                    <i class="fas fa-certificate fa-3x mb-3" style="color: #10b981;"></i>
+                    <h4 class="fw-bold">Certificats</h4>
+                    <p class="text-muted">Délivrez des certificats de réussite</p>
+                </div>
+            </div>
+        </div>
+
+        @if (Context.Session.GetInt32("UserId") == null)
+        {
+            <div class="cta-buttons">
+                <a href="/Account/Register" class="btn btn-primary btn-lg me-3" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-rocket"></i> Commencer maintenant
+                </a>
+                <a href="/Account/Login" class="btn btn-outline-primary btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem; border: 2px solid #6366f1;">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cta-buttons">
+                <a href="/Dashboard" class="btn btn-primary btn-lg" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-th-large"></i> Accéder au tableau de bord
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .feature-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+    .hero-section {
+        animation: fadeInUp 0.8s ease;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .btn-outline-primary {
+        color: #6366f1;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+</style>

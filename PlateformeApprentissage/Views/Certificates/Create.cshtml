@@ -1,0 +1,81 @@
+﻿@model PlateformeApprentissage.Models.Certificate
+
+@{
+    ViewData["Title"] = "Créer un certificat";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-plus-circle me-2" style="color: #10b981;"></i>
+            Créer un nouveau certificat
+        </h1>
+        <p class="text-muted">Émettez un certificat de réussite</p>
+    </div>
+
+    <div class="alert" style="background: linear-gradient(135deg, #10b98120, #10b98140); border-left: 4px solid #10b981; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-info-circle fa-2x me-3" style="color: #10b981;"></i>
+            <div>
+                <h5 class="fw-bold mb-1" style="color: #065f46;">Information</h5>
+                <p class="mb-0 text-muted">Un numéro de certificat unique sera automatiquement généré pour ce certificat.</p>
+            </div>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Titre" class="form-label fw-bold">
+                <i class="fas fa-heading"></i> Titre du certificat
+            </label>
+            <input asp-for="Titre" class="form-control form-control-lg" placeholder="Ex: Certificat de réussite Python Avancé" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+            <span asp-validation-for="Titre" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Description" class="form-label fw-bold">
+                <i class="fas fa-align-left"></i> Description
+            </label>
+            <textarea asp-for="Description" class="form-control" rows="5" placeholder="Décrivez les compétences acquises ou les réalisations..." style="border-radius: 10px; border: 2px solid #e2e8f0;"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+            <div class="form-text">
+                <i class="fas fa-lightbulb"></i> Exemple: "Ce certificat atteste que le titulaire a réussi le cours de Python avancé avec une note supérieure à 80%."
+            </div>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-primary btn-lg flex-fill">
+                <i class="fas fa-award"></i> Émettre le certificat
+            </button>
+            <a href="/Certificates" class="btn btn-outline-secondary btn-lg" style="border: 2px solid #64748b; color: #64748b; font-weight: 600;">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+    }
+
+    .form-label {
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-text {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

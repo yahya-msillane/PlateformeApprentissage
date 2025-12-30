@@ -1,0 +1,368 @@
+﻿
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LearnHub</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --dark-bg: #1e293b;
+            --light-bg: #f8fafc;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: var(--primary-color) !important;
+                transform: translateY(-2px);
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.3);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+            }
+
+        .btn-outline-danger {
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-outline-danger:hover {
+                background: var(--danger);
+                transform: translateY(-2px);
+            }
+
+        .container-custom {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #10b98120, #10b98140);
+            color: #065f46;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ef444420, #ef444440);
+            color: #991b1b;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #0ea5e920, #0ea5e940);
+            color: #075985;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .role-badge {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .nav-badge {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="fas fa-graduation-cap"></i> LearnHub
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            var userRole = Context.Session.GetString("UserRole");
+
+                            <li class="nav-item">
+                                <span class="user-info">
+                                    <i class="fas fa-user"></i> @Context.Session.GetString("UserName")
+                                    <span class="role-badge">@userRole</span>
+                                </span>
+                            </li>
+
+                            @if (userRole == "Admin")
+                            {
+                                <!-- Navigation Admin -->
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Dashboard">
+                                        <i class="fas fa-th-large"></i> Tableau de bord
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Courses">
+                                        <i class="fas fa-book"></i> Mes cours
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Quizzes">
+                                        <i class="fas fa-question-circle"></i> Mes quiz
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Certificates">
+                                        <i class="fas fa-certificate"></i> Mes certificats
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Users">
+                                        <i class="fas fa-users"></i> Utilisateurs
+                                        <span class="nav-badge">Admin</span>
+                                    </a>
+                                </li>
+                            }
+                            else if (userRole == "Student")
+                            {
+                                <!-- Navigation Étudiant -->
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/StudentDashboard">
+                                        <i class="fas fa-th-large"></i> Tableau de bord
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/StudentCourses">
+                                        <i class="fas fa-book-open"></i> Parcourir les cours
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/StudentCourses/MyCourses">
+                                        <i class="fas fa-tasks"></i> Mes cours suivis
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/StudentQuizzes/MyQuizHistory">
+                                        <i class="fas fa-history"></i> Mes quiz passés
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Certificates">
+                                        <i class="fas fa-certificate"></i> Mes certificats
+                                    </a>
+                                </li>
+                                <!-- Si vous voulez que les étudiants puissent créer des cours -->
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Courses">
+                                        <i class="fas fa-plus-circle"></i> Créer mes cours
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="btn btn-outline-danger ms-3" href="/Account/Logout">
+                                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- Navigation pour les visiteurs non connectés -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="/">
+                                    <i class="fas fa-home"></i> Accueil
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/PublicCourses">
+                                    <i class="fas fa-book-open"></i> Cours disponibles
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Login">
+                                    <i class="fas fa-sign-in-alt"></i> Connexion
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary ms-3" href="/Account/Register">
+                                    <i class="fas fa-user-plus"></i> S'inscrire
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Messages de notification -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                <i class="fas fa-check-circle"></i> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Info"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+                <i class="fas fa-info-circle"></i> @TempData["Info"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["QuizResult"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+                <i class="fas fa-graduation-cap"></i> @TempData["QuizResult"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0 text-muted">
+                &copy; 2024 - LearnHub - Plateforme d'Apprentissage |
+                <i class="fas fa-heart" style="color: var(--danger);"></i>
+                Apprenez, Créez, Partagez
+            </p>
+            <p class="small text-muted mt-2">
+                <i class="fas fa-info-circle"></i>
+                Pour enseignants et apprenants - Créez vos cours, quiz et certificats
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Rafraîchir automatiquement le dashboard toutes les 60 secondes
+        if (window.location.pathname.includes('Dashboard')) {
+            setTimeout(function() {
+                window.location.reload();
+            }, 60000); // 60 secondes
+        }
+    </script>
+    <script>
+        // Débogage : vérifier les formulaires
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page chargée');
+
+            // Vérifier tous les formulaires
+            const forms = document.querySelectorAll('form');
+            forms.forEach((form, index) => {
+                console.log(`Form ${index}:`, form.action);
+
+                // Ajouter un écouteur pour le débogage
+                form.addEventListener('submit', function(e) {
+                    console.log(`Formulaire soumis: ${this.action}`);
+
+                    // Vérifier les champs cachés
+                    const hiddenInputs = this.querySelectorAll('input[type="hidden"]');
+                    hiddenInputs.forEach(input => {
+                        console.log(`Champ caché: ${input.name} = ${input.value}`);
+                    });
+                });
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

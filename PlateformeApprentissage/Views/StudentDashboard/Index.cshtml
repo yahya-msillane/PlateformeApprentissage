@@ -1,0 +1,312 @@
+﻿
+@{
+    ViewData["Title"] = "Tableau de bord Étudiant";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-user-graduate me-2" style="color: #6366f1;"></i>
+            Tableau de bord Étudiant
+        </h1>
+        <p class="text-muted">Bienvenue, @Context.Session.GetString("UserName")! Suivez votre progression en temps réel.</p>
+    </div>
+
+    <!-- Statistiques principales -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Cours inscrits</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.EnrollmentsCount</h2>
+                        <p class="mb-0 opacity-75 small">
+                            sur @ViewBag.TotalCourses disponibles
+                        </p>
+                    </div>
+                    <div>
+                        <i class="fas fa-book fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6, #d946ef); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Cours terminés</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.CompletedCoursesCount</h2>
+                        <p class="mb-0 opacity-75 small">
+                            @(ViewBag.EnrollmentsCount > 0 ? Math.Round((ViewBag.CompletedCoursesCount * 100.0) / ViewBag.EnrollmentsCount, 1) : 0)% de complétion
+                        </p>
+                    </div>
+                    <div>
+                        <i class="fas fa-check-circle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Quiz passés</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.QuizAttemptsCount</h2>
+                        <p class="mb-0 opacity-75 small">
+                            Taux de réussite: @ViewBag.SuccessRate%
+                        </p>
+                    </div>
+                    <div>
+                        <i class="fas fa-question-circle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Progression</p>
+                        <h2 class="display-4 fw-bold mb-0">
+                            @(ViewBag.EnrollmentsCount > 0 ? Math.Round(((ViewBag.CompletedCoursesCount + ViewBag.QuizAttemptsCount) * 100.0) / (ViewBag.EnrollmentsCount * 2), 1) : 0)%
+                        </h2>
+                        <p class="mb-0 opacity-75 small">
+                            globale
+                        </p>
+                    </div>
+                    <div>
+                        <i class="fas fa-chart-line fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sections dynamiques -->
+    <div class="row g-4 mb-5">
+        <!-- Derniers cours disponibles -->
+        <div class="col-md-6">
+            <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0; height: 100%;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; border-radius: 13px 13px 0 0;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-star me-2"></i> Nouveaux cours disponibles
+                        </h5>
+                        <span class="badge bg-primary">Nouveau</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.LatestCourses != null && ViewBag.LatestCourses.Count > 0)
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var course in ViewBag.LatestCourses)
+                            {
+                                <div class="list-group-item border-0 px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="fw-bold mb-1">
+                                                <i class="fas fa-book text-primary"></i> @course.Titre
+                                            </h6>
+                                            <p class="text-muted small mb-1">
+                                                <i class="fas fa-user"></i> @course.User.Nom
+                                            </p>
+                                            <p class="text-muted small mb-0">
+                                                <i class="fas fa-clock"></i> @course.DureeHeures heures
+                                            </p>
+                                        </div>
+                                        <a href="/StudentCourses/Details/@course.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i> Voir
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-book fa-3x mb-3" style="color: #cbd5e1;"></i>
+                            <p class="text-muted mb-0">Aucun nouveau cours disponible</p>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer" style="background: #f8fafc; border-top: 2px solid #e2e8f0; border-radius: 0 0 13px 13px;">
+                    <a href="/StudentCourses" class="btn btn-sm btn-primary w-100">
+                        <i class="fas fa-book-open"></i> Voir tous les cours
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mes derniers cours -->
+        <div class="col-md-6">
+            <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0; height: 100%;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; border-radius: 13px 13px 0 0;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-tasks me-2"></i> Mes derniers cours
+                        </h5>
+                        <span class="badge bg-success">@ViewBag.MyEnrollments.Count</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.MyEnrollments != null && ViewBag.MyEnrollments.Count > 0)
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var enrollment in ViewBag.MyEnrollments)
+                            {
+                                <div class="list-group-item border-0 px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="fw-bold mb-1">
+                                                <i class="fas fa-book @(enrollment.IsCompleted ? "text-success" : "text-primary")"></i>
+                                                @enrollment.Course.Titre
+                                            </h6>
+                                            <p class="text-muted small mb-0">
+                                                <i class="fas fa-calendar"></i> Inscrit le @enrollment.EnrollmentDate.ToString("dd/MM/yyyy")
+                                                @if (enrollment.IsCompleted)
+                                                {
+                                                    <span class="badge bg-success ms-2">
+                                                        <i class="fas fa-check"></i> Terminé
+                                                    </span>
+                                                }
+                                            </p>
+                                        </div>
+                                        <a href="/StudentCourses/Details/@enrollment.Course.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-play"></i> Continuer
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-tasks fa-3x mb-3" style="color: #cbd5e1;"></i>
+                            <p class="text-muted mb-0">Vous n'êtes inscrit à aucun cours</p>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer" style="background: #f8fafc; border-top: 2px solid #e2e8f0; border-radius: 0 0 13px 13px;">
+                    <a href="/StudentCourses/MyCourses" class="btn btn-sm btn-primary w-100">
+                        <i class="fas fa-list"></i> Voir tous mes cours
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions rapides -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="/StudentCourses" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #6366f120, #6366f140); border-radius: 15px; border: 2px solid #6366f1; transition: all 0.3s ease;">
+                    <i class="fas fa-book-open fa-3x mb-3" style="color: #6366f1;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Parcourir les Cours</h4>
+                    <p class="text-muted mb-0">Découvrez tous les cours disponibles</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/StudentCourses/MyCourses" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #8b5cf620, #8b5cf640); border-radius: 15px; border: 2px solid #8b5cf6; transition: all 0.3s ease;">
+                    <i class="fas fa-tasks fa-3x mb-3" style="color: #8b5cf6;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Mes Cours</h4>
+                    <p class="text-muted mb-0">Voir mes inscriptions et progression</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/StudentQuizzes/MyQuizHistory" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #10b98120, #10b98140); border-radius: 15px; border: 2px solid #10b981; transition: all 0.3s ease;">
+                    <i class="fas fa-history fa-3x mb-3" style="color: #10b981;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Mes Quiz</h4>
+                    <p class="text-muted mb-0">Voir mon historique de quiz</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2) !important;
+        }
+
+    .action-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .list-group-item {
+        transition: all 0.3s ease;
+    }
+
+        .list-group-item:hover {
+            background-color: #f8fafc;
+            transform: translateX(5px);
+        }
+
+    .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #6366f1;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+        .btn-outline-primary:hover {
+            background: #6366f1;
+            color: white;
+        }
+</style>
+
+<script>
+    // Auto-refresh toutes les 30 secondes
+    setTimeout(function() {
+        location.reload();
+    }, 30000);
+
+    // Animation pour les cartes
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animation des statistiques
+        const statCards = document.querySelectorAll('.stat-card');
+        statCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+
+        // Effet hover amélioré
+        const actionCards = document.querySelectorAll('.action-card');
+        actionCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    });
+</script>

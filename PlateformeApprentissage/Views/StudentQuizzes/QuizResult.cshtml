@@ -1,0 +1,214 @@
+﻿
+@model PlateformeApprentissage.Models.QuizAttempt
+
+@{
+    ViewData["Title"] = "Résultat du quiz";
+}
+
+<div class="container-custom">
+    <div class="text-center mb-4">
+        @if (Model.IsCorrect)
+        {
+            <i class="fas fa-trophy fa-5x mb-3" style="color: #f59e0b;"></i>
+            <h1 class="display-5 fw-bold text-success">Félicitations !</h1>
+            <p class="text-muted">Vous avez répondu correctement au quiz</p>
+        }
+        else
+        {
+            <i class="fas fa-redo fa-5x mb-3" style="color: #ef4444;"></i>
+            <h1 class="display-5 fw-bold text-danger">Presque !</h1>
+            <p class="text-muted">Vous n'avez pas répondu correctement cette fois</p>
+        }
+    </div>
+
+    <!-- Score card -->
+    <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+        <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-chart-line me-2"></i> Votre score
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <div class="score-circle mx-auto mb-3" style="width: 150px; height: 150px; background: linear-gradient(135deg, #8b5cf6, #d946ef); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <h1 class="display-3 fw-bold text-white">@Model.Score%</h1>
+                </div>
+                <h4 class="fw-bold @(Model.IsCorrect ? "text-success" : "text-danger")">
+                    @(Model.IsCorrect ? "Réponse correcte !" : "Réponse incorrecte")
+                </h4>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="result-box p-3" style="background: #f8fafc; border-radius: 10px;">
+                        <p class="fw-bold mb-1">Votre réponse:</p>
+                        <p class="mb-0">
+                            <span class="badge @(Model.IsCorrect ? "bg-success" : "bg-danger")" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                                @Model.SelectedAnswer
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="result-box p-3" style="background: #f8fafc; border-radius: 10px;">
+                        <p class="fw-bold mb-1">Réponse correcte:</p>
+                        <p class="mb-0">
+                            <span class="badge bg-success" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                                @Model.Quiz.ReponseCorrecte
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz details -->
+    <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+        <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-question-circle me-2"></i> Détails du quiz
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-4">
+                <p class="fw-bold mb-2">Question:</p>
+                <p class="text-muted mb-0">@Model.Quiz.Question</p>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="option-result p-3 @(Model.Quiz.ReponseCorrecte == "A" ? "bg-success bg-opacity-10" : Model.SelectedAnswer == "A" && !Model.IsCorrect ? "bg-danger bg-opacity-10" : "")"
+                         style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                        <p class="fw-bold mb-1">
+                            <span style="color: #6366f1;">A:</span> @Model.Quiz.OptionA
+                        </p>
+                        @if (Model.Quiz.ReponseCorrecte == "A")
+                        {
+                            <small class="text-success"><i class="fas fa-check"></i> Réponse correcte</small>
+                        }
+                        else if (Model.SelectedAnswer == "A" && !Model.IsCorrect)
+                        {
+                            <small class="text-danger"><i class="fas fa-times"></i> Votre réponse (incorrecte)</small>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="option-result p-3 @(Model.Quiz.ReponseCorrecte == "B" ? "bg-success bg-opacity-10" : Model.SelectedAnswer == "B" && !Model.IsCorrect ? "bg-danger bg-opacity-10" : "")"
+                         style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                        <p class="fw-bold mb-1">
+                            <span style="color: #8b5cf6;">B:</span> @Model.Quiz.OptionB
+                        </p>
+                        @if (Model.Quiz.ReponseCorrecte == "B")
+                        {
+                            <small class="text-success"><i class="fas fa-check"></i> Réponse correcte</small>
+                        }
+                        else if (Model.SelectedAnswer == "B" && !Model.IsCorrect)
+                        {
+                            <small class="text-danger"><i class="fas fa-times"></i> Votre réponse (incorrecte)</small>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="option-result p-3 @(Model.Quiz.ReponseCorrecte == "C" ? "bg-success bg-opacity-10" : Model.SelectedAnswer == "C" && !Model.IsCorrect ? "bg-danger bg-opacity-10" : "")"
+                         style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                        <p class="fw-bold mb-1">
+                            <span style="color: #d946ef;">C:</span> @Model.Quiz.OptionC
+                        </p>
+                        @if (Model.Quiz.ReponseCorrecte == "C")
+                        {
+                            <small class="text-success"><i class="fas fa-check"></i> Réponse correcte</small>
+                        }
+                        else if (Model.SelectedAnswer == "C" && !Model.IsCorrect)
+                        {
+                            <small class="text-danger"><i class="fas fa-times"></i> Votre réponse (incorrecte)</small>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="option-result p-3 @(Model.Quiz.ReponseCorrecte == "D" ? "bg-success bg-opacity-10" : Model.SelectedAnswer == "D" && !Model.IsCorrect ? "bg-danger bg-opacity-10" : "")"
+                         style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                        <p class="fw-bold mb-1">
+                            <span style="color: #10b981;">D:</span> @Model.Quiz.OptionD
+                        </p>
+                        @if (Model.Quiz.ReponseCorrecte == "D")
+                        {
+                            <small class="text-success"><i class="fas fa-check"></i> Réponse correcte</small>
+                        }
+                        else if (Model.SelectedAnswer == "D" && !Model.IsCorrect)
+                        {
+                            <small class="text-danger"><i class="fas fa-times"></i> Votre réponse (incorrecte)</small>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <p class="fw-bold mb-1">Date du quiz:</p>
+                    <p class="text-muted mb-0">@Model.Quiz.DateCreation.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-6">
+                    <p class="fw-bold mb-1">Date de votre tentative:</p>
+                    <p class="text-muted mb-0">@Model.AttemptDate.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+                @if (Model.Quiz.Course != null)
+                {
+                    <div class="col-12">
+                        <p class="fw-bold mb-1">Cours associé:</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-book"></i> @Model.Quiz.Course.Titre
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex gap-3">
+        @if (Model.Quiz.Course != null)
+        {
+            <a href="/StudentQuizzes/CourseQuizzes/@Model.Quiz.Course.Id" class="btn btn-primary btn-lg flex-fill">
+                <i class="fas fa-book"></i> Voir les autres quiz du cours
+            </a>
+        }
+        <a href="/StudentQuizzes/MyQuizHistory" class="btn btn-outline-primary btn-lg flex-fill" style="border: 2px solid #6366f1; color: #6366f1; font-weight: 600;">
+            <i class="fas fa-history"></i> Voir mon historique
+        </a>
+        <a href="/StudentCourses" class="btn btn-outline-secondary btn-lg" style="border: 2px solid #64748b; color: #64748b; font-weight: 600;">
+            <i class="fas fa-arrow-left"></i> Retour aux cours
+        </a>
+    </div>
+</div>
+
+<style>
+    .score-circle {
+        box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.4);
+    }
+
+    .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .option-result {
+        transition: all 0.3s ease;
+    }
+
+    .bg-success.bg-opacity-10 {
+        background-color: rgba(16, 185, 129, 0.1) !important;
+        border-color: #10b981 !important;
+    }
+
+    .bg-danger.bg-opacity-10 {
+        background-color: rgba(239, 68, 68, 0.1) !important;
+        border-color: #ef4444 !important;
+    }
+
+    .btn-outline-primary:hover {
+        background: #6366f1;
+        color: white;
+    }
+</style>

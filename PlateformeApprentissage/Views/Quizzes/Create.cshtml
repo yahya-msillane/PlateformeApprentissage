@@ -1,0 +1,116 @@
+﻿@model PlateformeApprentissage.Models.Quiz
+
+@{
+    ViewData["Title"] = "Créer un quiz";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-plus-circle me-2" style="color: #8b5cf6;"></i>
+            Créer un nouveau quiz
+        </h1>
+        <p class="text-muted">Créez une question à choix multiples pour vos apprenants</p>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Titre" class="form-label fw-bold">
+                <i class="fas fa-heading"></i> Titre du quiz
+            </label>
+            <input asp-for="Titre" class="form-control form-control-lg" placeholder="Ex: Quiz de révision chapitre 1" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+            <span asp-validation-for="Titre" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CourseId" class="form-label fw-bold">
+                <i class="fas fa-book"></i> Cours associé (optionnel)
+            </label>
+            <select asp-for="CourseId" asp-items="ViewBag.Courses" class="form-select form-select-lg" style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                <option value="">-- Aucun cours --</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Question" class="form-label fw-bold">
+                <i class="fas fa-question"></i> Question
+            </label>
+            <textarea asp-for="Question" class="form-control" rows="3" placeholder="Entrez votre question ici..." style="border-radius: 10px; border: 2px solid #e2e8f0;"></textarea>
+            <span asp-validation-for="Question" class="text-danger"></span>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label asp-for="OptionA" class="form-label fw-bold">
+                    <i class="fas fa-circle" style="color: #6366f1;"></i> Option A
+                </label>
+                <input asp-for="OptionA" class="form-control" placeholder="Première réponse possible" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                <span asp-validation-for="OptionA" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="OptionB" class="form-label fw-bold">
+                    <i class="fas fa-circle" style="color: #8b5cf6;"></i> Option B
+                </label>
+                <input asp-for="OptionB" class="form-control" placeholder="Deuxième réponse possible" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                <span asp-validation-for="OptionB" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="OptionC" class="form-label fw-bold">
+                    <i class="fas fa-circle" style="color: #d946ef;"></i> Option C
+                </label>
+                <input asp-for="OptionC" class="form-control" placeholder="Troisième réponse possible" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                <span asp-validation-for="OptionC" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="OptionD" class="form-label fw-bold">
+                    <i class="fas fa-circle" style="color: #10b981;"></i> Option D
+                </label>
+                <input asp-for="OptionD" class="form-control" placeholder="Quatrième réponse possible" style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                <span asp-validation-for="OptionD" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="ReponseCorrecte" class="form-label fw-bold">
+                <i class="fas fa-check-circle" style="color: #10b981;"></i> Réponse correcte
+            </label>
+            <select asp-for="ReponseCorrecte" class="form-select form-select-lg" style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                <option value="">-- Sélectionnez la bonne réponse --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+            </select>
+            <span asp-validation-for="ReponseCorrecte" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-primary btn-lg flex-fill">
+                <i class="fas fa-save"></i> Créer le quiz
+            </button>
+            <a href="/Quizzes" class="btn btn-outline-secondary btn-lg" style="border: 2px solid #64748b; color: #64748b; font-weight: 600;">
+                <i class="fas fa-times"></i> Annuler
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.25);
+    }
+
+    .form-label {
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

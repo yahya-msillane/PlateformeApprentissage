@@ -1,0 +1,277 @@
+﻿
+@model PlateformeApprentissage.Models.Course
+
+@{
+    ViewData["Title"] = "Détails du cours";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h1 class="display-5 fw-bold">
+                    <i class="fas fa-book me-2" style="color: #6366f1;"></i>
+                    @Model.Titre
+                </h1>
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <span class="badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 0.5rem 1rem; border-radius: 20px;">
+                        <i class="fas fa-clock"></i> @Model.DureeHeures heures
+                    </span>
+                    <span class="badge" style="background: linear-gradient(135deg, #8b5cf6, #d946ef); padding: 0.5rem 1rem; border-radius: 20px;">
+                        <i class="fas fa-question-circle"></i> @Model.Quizzes.Count quiz
+                    </span>
+                    @if (ViewBag.IsEnrolled)
+                    {
+                        <span class="badge bg-success" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                            <i class="fas fa-check"></i> Inscrit
+                        </span>
+                    }
+                </div>
+            </div>
+            <a href="/StudentCourses" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+        <p class="text-muted">Publié le @Model.DateCreation.ToString("dd MMMM yyyy") par @Model.User.Nom</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-align-left me-2"></i> Description du cours
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-file-alt me-2"></i> Contenu du cours
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Contenu))
+                    {
+                        <div style="white-space: pre-line;">@Model.Contenu</div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-info-circle"></i> Le contenu détaillé n'est pas encore disponible
+                        </p>
+                    }
+                </div>
+            </div>
+
+            @if (Model.Quizzes.Any())
+            {
+                <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                    <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-question-circle me-2"></i> Quiz disponibles (@Model.Quizzes.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.IsEnrolled)
+                        {
+                            <div class="list-group">
+                                @foreach (var quiz in Model.Quizzes)
+                                {
+                                    <a href="/StudentQuizzes/TakeQuiz/@quiz.Id" class="list-group-item list-group-item-action mb-2" style="border-radius: 10px; border: 2px solid #e2e8f0;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">@quiz.Titre</h6>
+                                                <p class="text-muted small mb-0">@quiz.Question</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right"></i>
+                                        </div>
+                                    </a>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="fas fa-lock fa-3x mb-3" style="color: #cbd5e1;"></i>
+                                <p class="text-muted mb-3">Inscrivez-vous au cours pour accéder aux quiz</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Progression
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.IsEnrolled)
+                    {
+                        var enrollment = ViewBag.Enrollment as PlateformeApprentissage.Models.Enrollment;
+
+                        <div class="mb-3">
+                            <p class="fw-bold mb-1">Statut</p>
+                            @if (enrollment.IsCompleted)
+                            {
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> Terminé
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-spinner"></i> En cours
+                                </span>
+                            }
+                        </div>
+                        <div class="mb-3">
+                            <p class="fw-bold mb-1">Date d'inscription</p>
+                            <p class="text-muted mb-0">@enrollment.EnrollmentDate.ToString("dd/MM/yyyy")</p>
+                        </div>
+
+                        @if (enrollment.IsCompleted)
+                        {
+                            <div class="alert alert-success">
+                                <i class="fas fa-trophy"></i> Félicitations! Vous avez terminé ce cours le @enrollment.CompletionDate?.ToString("dd/MM/yyyy")
+                                @if (enrollment.Grade.HasValue)
+                                {
+                                    <p class="mb-0 mt-2">Note moyenne: <strong>@enrollment.Grade.Value.ToString("0.00")/100</strong></p>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <form method="post" action="/StudentCourses/CompleteCourse" id="completeForm">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="enrollmentId" value="@enrollment.Id" />
+                                <button type="submit" class="btn btn-success w-100" id="completeBtn">
+                                    <i class="fas fa-check"></i> Marquer comme terminé
+                                </button>
+                            </form>
+                            <div class="mt-2 text-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i> Cliquez uniquement si vous avez terminé tous les quiz
+                                </small>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-3">
+                            <p class="text-muted mb-3">Vous n'êtes pas encore inscrit à ce cours</p>
+                            <form method="post" action="/StudentCourses/Enroll">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="courseId" value="@Model.Id" />
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-sign-in-alt"></i> S'inscrire au cours
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-chart-line me-2"></i> Statistiques
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="fw-bold mb-1">Durée totale</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-clock"></i> @Model.DureeHeures heures
+                        </p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="fw-bold mb-1">Quiz disponibles</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-question-circle"></i> @Model.Quizzes.Count quiz
+                        </p>
+                    </div>
+                    <div>
+                        <p class="fw-bold mb-1">Instructeur</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-user"></i> @Model.User.Nom
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .btn-outline-secondary {
+        border: 2px solid #64748b;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+        .btn-outline-secondary:hover {
+            background: #64748b;
+            color: white;
+        }
+
+    .list-group-item {
+        transition: all 0.3s ease;
+    }
+
+        .list-group-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background: #f8fafc;
+        }
+
+    #completeBtn {
+        transition: all 0.3s ease;
+    }
+
+        #completeBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Confirmation avant de marquer comme terminé
+        const completeForm = document.getElementById('completeForm');
+        if (completeForm) {
+            completeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                if (confirm('Êtes-vous sûr de vouloir marquer ce cours comme terminé ? Cette action ne peut pas être annulée.')) {
+                    this.submit();
+                }
+            });
+        }
+
+        // Animation pour le bouton d'inscription
+        const enrollBtn = document.querySelector('form[action*="Enroll"] button');
+        if (enrollBtn) {
+            enrollBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            enrollBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+    });
+</script>

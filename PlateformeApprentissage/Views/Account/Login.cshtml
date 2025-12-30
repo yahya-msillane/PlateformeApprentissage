@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="row justify-content-center" style="margin-top: 3rem;">
+    <div class="col-md-5">
+        <div class="container-custom">
+            <div class="text-center mb-4">
+                <i class="fas fa-sign-in-alt fa-3x mb-3" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <h2 class="fw-bold">Connexion</h2>
+                <p class="text-muted">Accédez à votre espace d'apprentissage</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-bold">
+                        <i class="fas fa-envelope"></i> Email
+                    </label>
+                    <input name="email" type="email" class="form-control form-control-lg" placeholder="votreemail@exemple.com" required style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                </div>
+
+                <div class="mb-4">
+                    <label for="motDePasse" class="form-label fw-bold">
+                        <i class="fas fa-lock"></i> Mot de passe
+                    </label>
+                    <input name="motDePasse" type="password" class="form-control form-control-lg" placeholder="••••••••" required style="border-radius: 10px; border: 2px solid #e2e8f0;" />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+
+                <div class="text-center">
+                    <p class="text-muted">
+                        Pas encore de compte?
+                        <a href="/Account/Register" style="color: #6366f1; font-weight: 600; text-decoration: none;">
+                            S'inscrire maintenant
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+    }
+
+    .form-label {
+        color: #475569;
+        margin-bottom: 0.5rem;
+    }
+</style>

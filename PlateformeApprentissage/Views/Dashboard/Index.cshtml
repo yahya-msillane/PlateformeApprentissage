@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Tableau de bord Admin";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">
+            <i class="fas fa-th-large me-2" style="color: #6366f1;"></i>
+            Tableau de bord Admin
+        </h1>
+        <p class="text-muted">Bienvenue, @Context.Session.GetString("UserName")! Gestion complète de la plateforme.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Total Cours</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.CoursesCount</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-book fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6, #d946ef); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Total Quiz</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.QuizzesCount</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-question-circle fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Total Certificats</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.CertificatesCount</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-certificate fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 15px; padding: 2rem; color: white; box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="mb-1 opacity-75">Total Utilisateurs</p>
+                        <h2 class="display-4 fw-bold mb-0">@ViewBag.UsersCount</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-users fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="/Courses" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #6366f120, #6366f140); border-radius: 15px; border: 2px solid #6366f1; transition: all 0.3s ease;">
+                    <i class="fas fa-book fa-3x mb-3" style="color: #6366f1;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Gérer les Cours</h4>
+                    <p class="text-muted mb-0">Créer, modifier et organiser les cours</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Quizzes" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #8b5cf620, #8b5cf640); border-radius: 15px; border: 2px solid #8b5cf6; transition: all 0.3s ease;">
+                    <i class="fas fa-question-circle fa-3x mb-3" style="color: #8b5cf6;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Gérer les Quiz</h4>
+                    <p class="text-muted mb-0">Créer et gérer les questions</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Certificates" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #10b98120, #10b98140); border-radius: 15px; border: 2px solid #10b981; transition: all 0.3s ease;">
+                    <i class="fas fa-certificate fa-3x mb-3" style="color: #10b981;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Gérer les Certificats</h4>
+                    <p class="text-muted mb-0">Émettre et gérer les certificats</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/Users" class="text-decoration-none">
+                <div class="action-card p-4" style="background: linear-gradient(135deg, #f59e0b20, #f59e0b40); border-radius: 15px; border: 2px solid #f59e0b; transition: all 0.3s ease;">
+                    <i class="fas fa-users fa-3x mb-3" style="color: #f59e0b;"></i>
+                    <h4 class="fw-bold mb-2" style="color: #1e293b;">Gérer les Utilisateurs</h4>
+                    <p class="text-muted mb-0">Gérer les comptes et rôles</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2) !important;
+        }
+
+    .action-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+</style>

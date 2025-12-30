@@ -1,0 +1,210 @@
+﻿
+@model PlateformeApprentissage.Models.Course
+@{
+    ViewData["Title"] = "Quiz du cours";
+}
+
+<div class="container-custom">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-question-circle me-2" style="color: #8b5cf6;"></i>
+                Quiz du cours: @Model.Titre
+            </h1>
+            <p class="text-muted">Testez vos connaissances avec les quiz du cours</p>
+        </div>
+        <a href="/StudentCourses/Details/@Model.Id" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Retour au cours
+        </a>
+    </div>
+
+    <!-- Course info -->
+    <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+        <div class="card-header" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 13px 13px 0 0;">
+            <h5 class="fw-bold mb-0">
+                <i class="fas fa-book me-2"></i> Informations du cours
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Titre:</p>
+                    <p class="text-muted mb-0">@Model.Titre</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Durée:</p>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-clock"></i> @Model.DureeHeures heures
+                    </p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Date de création:</p>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-calendar"></i> @Model.DateCreation.ToString("dd/MM/yyyy")
+                    </p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <p class="fw-bold mb-1">Quiz disponibles:</p>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-question-circle"></i> @(Model.Quizzes?.Count ?? 0) quiz
+                    </p>
+                </div>
+                <div class="col-12">
+                    <p class="fw-bold mb-1">Description:</p>
+                    <p class="text-muted mb-0">@Model.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quizzes list -->
+    @if (Model.Quizzes != null && Model.Quizzes.Any())
+    {
+        <div class="row g-4">
+            @foreach (var quiz in Model.Quizzes)
+            {
+                var attempts = ViewBag.QuizAttempts as Dictionary<int, PlateformeApprentissage.Models.QuizAttempt>;
+                var attempt = attempts != null && attempts.ContainsKey(quiz.Id) ? attempts[quiz.Id] : null;
+
+                <div class="col-md-6">
+                    <div class="quiz-card" style="background: white; border-radius: 15px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; border: 2px solid #e2e8f0;">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-2" style="color: #8b5cf6;">
+                                    <i class="fas fa-question-circle"></i> @quiz.Titre
+                                </h5>
+                                @if (attempt != null)
+                                {
+                                    <span class="badge @(attempt.IsCorrect ? "bg-success" : "bg-danger")" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                                        <i class="fas @(attempt.IsCorrect ? "fa-check" : "fa-times")"></i>
+                                        Score: @attempt.Score%
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="fw-bold text-dark mb-2">Question:</p>
+                            <p class="text-muted mb-0">@quiz.Question</p>
+                        </div>
+
+                        <div class="mb-3" style="background: #f8fafc; border-radius: 10px; padding: 1rem;">
+                            <div class="row g-2 mb-2">
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">A:</strong> @quiz.OptionA
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">B:</strong> @quiz.OptionB
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">C:</strong> @quiz.OptionC
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">D:</strong> @quiz.OptionD
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <span class="badge bg-secondary" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                                    <i class="fas fa-key"></i> Réponse correcte: @quiz.ReponseCorrecte
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-3">
+                            <i class="fas fa-calendar"></i>
+                            Créé le @quiz.DateCreation.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <div class="d-flex gap-2">
+                            @if (attempt != null)
+                            {
+                                <a href="/StudentQuizzes/QuizResult/@attempt.Id" class="btn btn-sm btn-outline-primary flex-fill">
+                                    <i class="fas fa-eye"></i> Voir mon résultat
+                                </a>
+                            }
+                            <a href="/StudentQuizzes/TakeQuiz/@quiz.Id" class="btn btn-sm @(attempt != null ? "btn-outline-warning" : "btn-primary") flex-fill">
+                                <i class="fas fa-play"></i> @(attempt != null ? "Repasser" : "Passer le quiz")
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-question-circle fa-4x mb-4" style="color: #cbd5e1;"></i>
+            <h3 class="text-muted mb-3">Aucun quiz disponible</h3>
+            <p class="text-muted mb-4">Ce cours ne contient pas encore de quiz</p>
+            <a href="/StudentCourses" class="btn btn-primary">
+                <i class="fas fa-arrow-left"></i> Retour aux cours
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        border-color: #8b5cf6;
+    }
+
+    .option-box {
+        font-size: 0.9rem;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #6366f1;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+        .btn-outline-primary:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+    .btn-outline-warning {
+        border: 2px solid #f59e0b;
+        color: #f59e0b;
+        font-weight: 600;
+    }
+
+        .btn-outline-warning:hover {
+            background: #f59e0b;
+            color: white;
+        }
+
+    .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animation pour les cartes de quiz
+        const quizCards = document.querySelectorAll('.quiz-card');
+        quizCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                card.style.transition = 'all 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+    });
+</script>

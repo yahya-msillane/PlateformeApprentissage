@@ -1,0 +1,140 @@
+﻿@model IEnumerable<PlateformeApprentissage.Models.Quiz>
+
+@{
+    ViewData["Title"] = "Mes Quiz";
+}
+
+<div class="container-custom">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 fw-bold">
+                <i class="fas fa-question-circle me-2" style="color: #8b5cf6;"></i>
+                Mes Quiz
+            </h1>
+            <p class="text-muted">Gérez tous vos quiz et questions</p>
+        </div>
+        <a href="/Quizzes/Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> Nouveau quiz
+        </a>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var quiz in Model)
+            {
+                <div class="col-md-6">
+                    <div class="quiz-card" style="background: white; border-radius: 15px; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; border: 2px solid #e2e8f0;">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="fw-bold mb-2" style="color: #8b5cf6;">
+                                    <i class="fas fa-question-circle"></i> @quiz.Titre
+                                </h5>
+                                @if (quiz.Course != null)
+                                {
+                                    <span class="badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 0.5rem 1rem; border-radius: 20px;">
+                                        <i class="fas fa-book"></i> @quiz.Course.Titre
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="fw-bold text-dark mb-2">Question:</p>
+                            <p class="text-muted mb-0">@quiz.Question</p>
+                        </div>
+
+                        <div class="mb-3" style="background: #f8fafc; border-radius: 10px; padding: 1rem;">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">A:</strong> @quiz.OptionA
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">B:</strong> @quiz.OptionB
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">C:</strong> @quiz.OptionC
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="option-box" style="padding: 0.5rem; background: white; border-radius: 8px; border: 2px solid #e2e8f0;">
+                                        <strong style="color: #6366f1;">D:</strong> @quiz.OptionD
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <span class="badge bg-success" style="padding: 0.5rem 1rem; border-radius: 20px;">
+                                    <i class="fas fa-check"></i> Réponse correcte: @quiz.ReponseCorrecte
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-3">
+                            <i class="fas fa-calendar"></i>
+                            Créé le @quiz.DateCreation.ToString("dd/MM/yyyy")
+                        </p>
+
+                        <div class="d-flex gap-2">
+                            <a href="/Quizzes/Edit/@quiz.Id" class="btn btn-sm btn-outline-primary flex-fill">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                            <a href="/Quizzes/Delete/@quiz.Id" class="btn btn-sm btn-outline-danger flex-fill">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-question-circle fa-4x mb-4" style="color: #cbd5e1;"></i>
+            <h3 class="text-muted mb-3">Aucun quiz disponible</h3>
+            <p class="text-muted mb-4">Commencez par créer votre premier quiz</p>
+            <a href="/Quizzes/Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i> Créer mon premier quiz
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        border-color: #8b5cf6;
+    }
+
+    .option-box {
+        font-size: 0.9rem;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #8b5cf6;
+        color: #8b5cf6;
+        font-weight: 600;
+    }
+
+        .btn-outline-primary:hover {
+            background: #8b5cf6;
+            color: white;
+        }
+
+    .btn-outline-danger {
+        border: 2px solid #ef4444;
+        color: #ef4444;
+        font-weight: 600;
+    }
+
+        .btn-outline-danger:hover {
+            background: #ef4444;
+            color: white;
+        }
+</style>

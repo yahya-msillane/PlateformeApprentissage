@@ -1,0 +1,199 @@
+﻿@model PlateformeApprentissage.Models.Course
+
+@{
+    ViewData["Title"] = "Détails du cours";
+}
+
+<div class="container-custom">
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h1 class="display-5 fw-bold">
+                    <i class="fas fa-book me-2" style="color: #6366f1;"></i>
+                    @Model.Titre
+                </h1>
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <span class="badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 0.5rem 1rem; border-radius: 20px;">
+                        <i class="fas fa-clock"></i> @Model.DureeHeures heures
+                    </span>
+                    <span class="badge" style="background: linear-gradient(135deg, #8b5cf6, #d946ef); padding: 0.5rem 1rem; border-radius: 20px;">
+                        <i class="fas fa-question-circle"></i> @Model.Quizzes.Count quiz
+                    </span>
+                    <span class="text-muted">
+                        <i class="fas fa-user"></i> Créé par: @Model.User.Nom
+                    </span>
+                </div>
+            </div>
+            <a href="/PublicCourses" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+        <p class="text-muted">Publié le @Model.DateCreation.ToString("dd MMMM yyyy")</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-align-left me-2"></i> Description du cours
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-file-alt me-2"></i> Contenu du cours
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Contenu))
+                    {
+                        <div style="white-space: pre-line;">@Model.Contenu</div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-info-circle"></i> Le contenu détaillé sera disponible après inscription
+                        </p>
+                    }
+                </div>
+            </div>
+
+            @if (Model.Quizzes.Any())
+            {
+                <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                    <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                        <h5 class="fw-bold mb-0">
+                            <i class="fas fa-question-circle me-2"></i> Quiz disponibles (@Model.Quizzes.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            @foreach (var quiz in Model.Quizzes)
+                            {
+                                <div class="list-group-item border-0 mb-2" style="background: #f8fafc; border-radius: 10px;">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="fw-bold mb-1">@quiz.Titre</h6>
+                                            <p class="text-muted small mb-0">@quiz.Question</p>
+                                        </div>
+                                        <span class="badge bg-primary">Quiz</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border-radius: 13px 13px 0 0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <p class="fw-bold mb-1">Durée estimée</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-clock"></i> @Model.DureeHeures heures
+                        </p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="fw-bold mb-1">Format</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-laptop"></i> En ligne
+                        </p>
+                    </div>
+                    <div class="mb-3">
+                        <p class="fw-bold mb-1">Quiz inclus</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-question-circle"></i> @Model.Quizzes.Count quiz
+                        </p>
+                    </div>
+                    <div>
+                        <p class="fw-bold mb-1">Instructeur</p>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-user"></i> @Model.User.Nom
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="border-radius: 15px; border: 2px solid #e2e8f0;">
+                <div class="card-header" style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fas fa-graduation-cap me-2"></i> Accès au cours
+                    </h5>
+                </div>
+                <div class="card-body text-center">
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <p class="text-muted mb-4">Inscrivez-vous à ce cours pour accéder au contenu complet et aux quiz</p>
+                        <a href="/StudentCourses/Details/@Model.Id" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-sign-in-alt"></i> S'inscrire au cours
+                        </a>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-4">Connectez-vous ou inscrivez-vous pour accéder à ce cours</p>
+                        <div class="d-grid gap-2">
+                            <a href="/Account/Login" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt"></i> Se connecter
+                            </a>
+                            <a href="/Account/Register" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-user-plus"></i> S'inscrire
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+
+    .btn-outline-primary {
+        border: 2px solid #6366f1;
+        color: #6366f1;
+        font-weight: 600;
+    }
+
+        .btn-outline-primary:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+    .btn-outline-secondary {
+        border: 2px solid #64748b;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+        .btn-outline-secondary:hover {
+            background: #64748b;
+            color: white;
+        }
+
+    .list-group-item {
+        transition: all 0.3s ease;
+    }
+
+        .list-group-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+</style>
